@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for students, institute owners, and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "owner", "admin"] },
+        "phoneNumber": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "TuitionAd": {
+      "title": "Tuition Ad",
+      "description": "Tuition advertisement posted by institute owners.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string", "description": "UID of the owner who posted the ad" },
+        "subject": { "type": "string" },
+        "grade": { "type": "string" },
+        "board": { "type": "string" },
+        "location": { "type": "string" },
+        "fees": { "type": "number" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "grade", "location", "fees"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Student application for a tuition ad.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adId", "studentId", "studentName"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Tutor rating given by students.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tutorId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tutorId", "studentId", "rating"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Attendance record managed by admin/owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "adId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["present", "absent"] }
+      },
+      "required": ["studentId", "adId", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/tuitions/{adId}": { "schema": "TuitionAd", "description": "Tuition advertisements" },
+    "/applications/{appId}": { "schema": "Application", "description": "Tuition applications" },
+    "/ratings/{ratingId}": { "schema": "Rating", "description": "Tutor ratings" },
+    "/attendance/{attId}": { "schema": "Attendance", "description": "Attendance records" }
+  }
+}

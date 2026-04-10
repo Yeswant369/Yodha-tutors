@@ -1,0 +1,107 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Fields: uid, email, displayName, role (student/owner/admin), createdAt
+    //
+    // Collection: tuitions
+    // Fields: ownerId, subject, grade, board, location, fees, description, status, createdAt
+    //
+    // Collection: applications
+    // Fields: adId, studentId, studentName, studentEmail, message, status, createdAt
+    //
+    // Collection: ratings
+    // Fields: tutorId, studentId, rating, comment, createdAt
+    //
+    // Collection: attendance
+    // Fields: studentId, adId, date, status
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check the JWT email claim directly — works even before a Firestore doc exists.
+    // Keep this list in sync with src/config/admins.ts
+    function isAdminToken() {
+      return isAuthenticated() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email in [
+          'yeswantsai9@gmail.com'
+        ];
+    }
+
+    function isAdmin() {
+      return isAdminToken() ||
+        (isAuthenticated() &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    function isInstituteOwner() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner';
+    }
+
+    // User Rules
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      // Allow users to create their own profile with any role (isOwner prevents touching others)
+      // Admin token can also set role: 'admin' on first login
+      allow create: if isOwner(userId);
+      // Allow update if: same role (user editing own non-role fields) OR admin
+      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role)
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+
+    // Tuition Ads Rules
+    match /tuitions/{adId} {
+      allow read: if true; // Publicly readable
+      allow create: if isInstituteOwner() || isAdmin();
+      allow update: if isOwner(resource.data.ownerId) || isAdmin();
+      allow delete: if isOwner(resource.data.ownerId) || isAdmin();
+    }
+
+    // Application Rules
+    match /applications/{appId} {
+      allow read: if isAuthenticated() && (isOwner(resource.data.studentId) || isOwner(get(/databases/$(database)/documents/tuitions/$(resource.data.adId)).data.ownerId) || isAdmin());
+      allow create: if isAuthenticated() && request.resource.data.studentId == request.auth.uid;
+      allow update: if isAuthenticated() && (isOwner(get(/databases/$(database)/documents/tuitions/$(resource.data.adId)).data.ownerId) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Rating Rules
+    match /ratings/{ratingId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isOwner(resource.data.studentId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Attendance Rules
+    match /attendance/{attId} {
+      allow read: if isAuthenticated() && (isOwner(resource.data.studentId) || isAdmin() || isInstituteOwner());
+      allow create: if isInstituteOwner() || isAdmin();
+      allow update: if isInstituteOwner() || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Blog Rules
+    match /blogs/{blogId} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}
