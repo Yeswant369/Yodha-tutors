@@ -14,32 +14,32 @@ import { sendTelegramNotification } from '../lib/notifications';
 
 const MOBILE_SERVICES = [
   {
-    title: 'M.Com Computer Applications',
-    subjects: ['Cost & Account Management', 'Financial Accounting', 'Business Accounting Software', 'Internet & Web Designing', 'Banking Law & Theory'],
+    title: 'Engineering (B.Tech)',
+    subjects: ['Data Structures & Algorithms', 'Operating Systems', 'Discrete Mathematics', 'Network Security', 'DBMS & SQL'],
   },
   {
-    title: 'M.Com Statistics',
-    subjects: ['Advanced Statistics (I-XII)', 'Testing of Hypothesis', 'Mathematical Economics', 'Econometrics Methods', 'National Income'],
+    title: 'M.Com Specialization',
+    subjects: ['Financial Accounting', 'Cost & Account Management', 'Business Accounting Software', 'Strategic Management', 'Managerial Economics'],
   },
   {
-    title: 'M.Com Economic Analysis',
-    subjects: ['Organizational Behaviour', 'Managerial Economics', 'Corporate Finance', 'Strategic Management', 'Human Resource Management'],
+    title: 'Secondary (IX - XII)',
+    subjects: ['Mathematics (CBSE/State)', 'Physics & Chemistry', 'Biology', 'Civics & Economics', 'English Literature'],
   },
   {
-    title: 'High School Mathematics',
-    subjects: ['10th Grade CBSE', 'Board Exam Preparation', 'Problem-solving Techniques', 'Conceptual Clarity'],
+    title: 'Medical Entrances',
+    subjects: ['NEET Biology', 'Organic Chemistry', 'Physics Fundamentals', 'Mock Test Analysis', 'Time Management'],
   },
   {
-    title: 'Physics & Chemistry',
-    subjects: ['12th Grade State Board', 'Practicals & Theory', 'JEE / NEET Basics', 'Numericals'],
+    title: 'Primary School',
+    subjects: ['All Primary Subjects', 'Handwriting Improvement', 'Vedic Mathematics', 'Creative Writing', 'Basic Phonics'],
   },
   {
-    title: 'Spoken English',
-    subjects: ['Vocabulary Building', 'Public Speaking', 'Pronunciation Training', 'Interactive Sessions'],
+    title: 'Competitive Exams',
+    subjects: ['CA Foundation', 'CMA / CS Basics', 'Quantitative Aptitude', 'Reasoning Ability', 'General Awareness'],
   },
   {
-    title: 'Python Programming',
-    subjects: ['Data Structures', 'Algorithms', 'Web Scraping', 'Basic Machine Learning'],
+    title: 'Coding & Robotics',
+    subjects: ['Python for Kids', 'Scratch Programming', 'Arduino Basics', 'AI & Machine Learning', 'App Development'],
   },
 ];
 
@@ -283,22 +283,22 @@ export default function LandingPage() {
       <section className="hidden md:block bg-zinc-900/50 py-16 border-y border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight text-white">Specialized M.Com Programs</h2>
-            <p className="text-zinc-400 mt-2">Expert guidance for advanced commerce and analysis subjects</p>
+            <h2 className="text-3xl font-bold tracking-tight">Tutoring Categories</h2>
+            <p className="text-zinc-400 mt-2">Specialized guidance across all educational sectors</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                title: 'Computer Applications',
-                subjects: ['Cost & Account Management', 'Financial Accounting', 'Business Accounting Software', 'Internet & Web Designing', 'Banking Law & Theory'],
+                title: 'B.Tech / Engineering',
+                subjects: ['Data Structures & Algorithms', 'Operating Systems', 'Mathematics (M1, M2, M3)', 'Software Engineering', 'Cloud Computing'],
               },
               {
-                title: 'Statistics',
-                subjects: ['Advanced Statistics (I-XII)', 'Testing of Hypothesis', 'Mathematical Economics', 'Econometrics Methods', 'National Income'],
+                title: 'Medical / NEET',
+                subjects: ['Botany & Zoology', 'Inorganic Chemistry', 'Physics Numericals', 'Previous Year Analysis', 'Anatomy Sessions'],
               },
               {
-                title: 'Economic Analysis',
-                subjects: ['Organizational Behaviour', 'Managerial Economics', 'Corporate Finance', 'Strategic Management', 'Human Resource Management'],
+                title: 'Secondary & Primary',
+                subjects: ['IX - X (All Boards)', 'Language Arts', 'Social Science', 'Elementary Science', 'Focus & Concentration'],
               },
             ].map((program, i) => (
               <motion.div
@@ -307,7 +307,7 @@ export default function LandingPage() {
                 className="p-6 rounded-2xl border border-zinc-800 bg-zinc-900 active:scale-95 transition-transform cursor-pointer"
                 onClick={() => { setSearchInput(program.title); setActiveSearch(program.title); }}
               >
-                <h3 className="text-xl font-bold text-white mb-4 flex items-center">
+                <h3 className="text-xl font-bold mb-4 flex items-center">
                   <BookOpen className="w-5 h-5 mr-2 text-orange-500" />
                   {program.title}
                 </h3>
@@ -383,7 +383,7 @@ export default function LandingPage() {
                         4.8
                       </div>
                     </div>
-                    <CardTitle className="text-xl mt-2 group-hover:text-white transition-colors">{ad.subject}</CardTitle>
+                    <CardTitle className="text-xl mt-2 group-hover:text-orange-500 transition-colors">{ad.subject}</CardTitle>
                     <CardDescription className="flex items-center text-zinc-400">
                       <GraduationCap className="w-4 h-4 mr-1" />
                       Grade {ad.grade}

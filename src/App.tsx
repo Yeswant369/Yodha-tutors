@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from './hooks/useAuth';
 import { Toaster } from '@/components/ui/sonner';
-import { LogIn, LayoutDashboard, ShieldCheck, LogOut, Sun, Moon } from 'lucide-react';
+import { LogIn, LayoutDashboard, ShieldCheck, LogOut, Sun, Moon, MapPin } from 'lucide-react';
 import { auth } from './firebase';
 import { signOut, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import LandingPage from './pages/LandingPage';
@@ -222,12 +222,61 @@ function Navbar() {
   );
 }
 
+function Footer() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+  return (
+    <footer
+      style={{
+        borderTop: `1px solid ${isLight ? '#e4e4e7' : '#27272a'}`,
+        background: isLight ? '#ffffff' : '#09090b',
+        padding: '40px 20px',
+        marginTop: 'auto'
+      }}
+    >
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-8">
+        <div className="flex-1">
+          <h3 className="text-xl font-bold tracking-tight mb-4">
+            YODHA <span className="text-orange-500">TUTORS</span>
+          </h3>
+          <p className="text-zinc-500 text-sm max-w-xs mb-4">
+            Professional home tutoring services for all subjects and boards. Personalized learning at your doorstep.
+          </p>
+        </div>
+        <div className="flex-1">
+          <h4 className="text-sm font-semibold mb-4 uppercase tracking-wider" style={{ color: isLight ? '#18181b' : '#fafafa' }}>Contact Us</h4>
+          <div className="flex items-start gap-3 text-zinc-500 text-sm">
+            <MapPin size={16} className="mt-0.5 shrink-0" />
+            <address className="not-italic leading-relaxed">
+              KRISHNA TOWERS, D. NO : 70-2-17,<br />
+              Donka Rd, JD Nagar, Patamata,<br />
+              Benz Circle, Vijayawada,<br />
+              Andhra Pradesh 520010
+            </address>
+          </div>
+        </div>
+        <div className="flex-1">
+          <h4 className="text-sm font-semibold mb-4 uppercase tracking-wider" style={{ color: isLight ? '#18181b' : '#fafafa' }}>Quick Links</h4>
+          <ul className="text-sm text-zinc-500 space-y-2">
+            <li><Link to="/" className="hover:text-orange-500 transition-colors">Find Tuitions</Link></li>
+            <li><Link to="/owner" className="hover:text-orange-500 transition-colors">Tutor Dashboard</Link></li>
+            <li><Link to="/admin" className="hover:text-orange-500 transition-colors">Admin Portal</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-zinc-200/5 dark:border-zinc-800 text-center text-xs text-zinc-600">
+        &copy; {new Date().getFullYear()} Yodha Tutors. All rights reserved.
+      </div>
+    </footer>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen font-sans selection:bg-orange-500/30">
+      <div className="min-h-screen flex flex-col font-sans selection:bg-orange-500/30">
         <Navbar />
-        <main>
+        <main className="flex-grow">
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/owner" element={<OwnerDashboard />} />
@@ -235,6 +284,7 @@ export default function App() {
             <Route path="/admin" element={<AdminPortal />} />
           </Routes>
         </main>
+        <Footer />
         <Toaster theme="dark" position="bottom-right" />
       </div>
     </Router>
